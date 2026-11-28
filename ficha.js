@@ -49,6 +49,7 @@ let cancelarEscutaHistoricoJogadoresCampanhaFicha = null;
 let cancelarEscutaHistoricoMestreCampanhaFicha = null;
 let rolagensJogadoresCampanhaFicha = [];
 let rolagensMestreCampanhaFicha = [];
+let painelGruposCampanhaFicha = null;
 
 /* Elementos da aba Informações */
 
@@ -499,33 +500,10 @@ function criarCardPersonagemCampanhaFicha(ficha) {
   return card;
 }
 function renderizarPersonagensCampanhaFicha() {
-  if (!areaPersonagensCampanhaFicha || !listaPersonagensCampanhaFicha) return;
+  const jogadores = ordemPersonagensCampanhaFicha.filter(id => id !== idFicha)
+    .map(id => dadosPersonagensCampanhaFicha.get(id)).filter(Boolean);
 
-  const personagens = ordemPersonagensCampanhaFicha
-    .filter(fichaId => fichaId !== idFicha)
-    .map(fichaId => dadosPersonagensCampanhaFicha.get(fichaId))
-    .filter(Boolean);
-
-  listaPersonagensCampanhaFicha.replaceChildren();
-  areaPersonagensCampanhaFicha.hidden = personagens.length === 0;
-
-  if (personagens.length === 0) return;
-
-  const distribuicao = dividirLinhasPersonagensCampanhaFicha(personagens.length);
-  let indice = 0;
-
-  distribuicao.forEach(quantidade => {
-    const linha = document.createElement("div");
-    linha.className = "linha-personagens-campanha-ficha";
-    linha.style.setProperty("--quantidade-personagens",quantidade);
-
-    personagens.slice(indice,indice + quantidade).forEach(ficha => {
-      linha.appendChild(criarCardPersonagemCampanhaFicha(ficha));
-    });
-
-    indice += quantidade;
-    listaPersonagensCampanhaFicha.appendChild(linha);
-  });
+  painelGruposCampanhaFicha?.atualizarJogadores(jogadores);
 }
 function iniciarEscutaPersonagensCampanhaFicha() {
   cancelarEscutasPersonagensCampanhaFicha();
@@ -1057,6 +1035,16 @@ async function carregarFichaAutenticada(usuario) {
     iniciarEscutaRecursosFicha();
 
     if (idCampanhaFicha) {
+      painelGruposCampanhaFicha?.destruir();
+      painelGruposCampanhaFicha = criarPainelGruposCampanha({
+        campanhaId:idCampanhaFicha,
+        area:areaPersonagensCampanhaFicha,
+        lista:listaPersonagensCampanhaFicha,
+        mestre:papelCampanhaFichaAtual === "mestre",
+        excluirTipo:tipoFichaCampanhaAtual === "npc" ? "npc" : "jogador",
+        excluirId:idFicha,
+        aguardarSalvamento:() => filaSalvamentoPontos
+      });
       iniciarEscutaPersonagensCampanhaFicha();
       iniciarEscutasHistoricoCampanhaFicha();
 
@@ -9581,7 +9569,10 @@ if (previewLocal) {
     });
 }
 
-window.addEventListener("beforeunload",cancelarEscutasPersonagensCampanhaFicha);
+window.addEventListener("beforeunload",() => {
+  cancelarEscutasPersonagensCampanhaFicha();
+  painelGruposCampanhaFicha?.destruir();
+});
 window.addEventListener("beforeunload",cancelarEscutasHistoricoCampanhaFicha);
 
 

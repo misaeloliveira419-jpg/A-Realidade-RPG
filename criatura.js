@@ -48,6 +48,7 @@ let periciasCriatura = {};
 let habilidadesCriatura = [];
 let periciaSelecionadaCriaturaId = null;
 let dadosJogadoresCampanha = new Map();
+let painelGruposCampanhaCriatura = null;
 let cancelarVinculosJogadoresCriatura = null;
 let cancelamentosJogadoresCriatura = [];
 let cancelarHistoricoJogadoresCriatura = null;
@@ -794,21 +795,7 @@ function criarCardJogadorCriatura(ficha) {
   return card;
 }
 function renderizarJogadoresCriatura() {
-  const jogadores = [...dadosJogadoresCampanha.values()];
-  listaPersonagensCampanhaFicha.replaceChildren();
-  areaPersonagensCampanhaFicha.hidden = jogadores.length === 0;
-  if (!jogadores.length) return;
-  let indice = 0;
-  while (indice < jogadores.length) {
-    let quantidade = Math.min(3,jogadores.length - indice);
-    if (jogadores.length - indice === 4) quantidade = 2;
-    const linha = document.createElement("div");
-    linha.className = "linha-personagens-campanha-ficha";
-    linha.style.setProperty("--quantidade-personagens",quantidade);
-    jogadores.slice(indice,indice + quantidade).forEach(ficha => linha.appendChild(criarCardJogadorCriatura(ficha)));
-    listaPersonagensCampanhaFicha.appendChild(linha);
-    indice += quantidade;
-  }
+  painelGruposCampanhaCriatura?.atualizarJogadores([...dadosJogadoresCampanha.values()]);
 }
 function iniciarJogadoresCriatura() {
   cancelarEscutasJogadoresCriatura();
@@ -983,6 +970,15 @@ async function carregarCriatura(usuario) {
     renderizarDatalistPericiasCriatura();
     atualizarBarraPvCriatura();
     renderizarHabilidadesCriatura();
+    painelGruposCampanhaCriatura?.destruir();
+    painelGruposCampanhaCriatura = criarPainelGruposCampanha({
+      campanhaId:idCampanhaCriatura,
+      area:areaPersonagensCampanhaFicha,
+      lista:listaPersonagensCampanhaFicha,
+      mestre:true,
+      excluirTipo:"criatura",
+      excluirId:idCriatura
+    });
     iniciarJogadoresCriatura();
     iniciarHistoricosCampanhaCriatura();
     window.iniciarMusicaCampanha?.({
@@ -997,9 +993,49 @@ async function carregarCriatura(usuario) {
   }
 }
 
+/* Layout unificado das Criaturas */
+
+function montarLayoutUnificadoCriatura() {
+  const tela = document.getElementById("tela-criatura");
+  const area = tela?.querySelector(".area-principal-ficha-campanha");
+  const grade = tela?.querySelector("#aba-painel-principal .grade-painel-principal");
+  const atributos = grade?.querySelector(".painel-atributos-ficha");
+  const rolagens = grade?.querySelector(".painel-rolagens-ficha");
+  const habilidades = tela?.querySelector("#aba-habilidades");
+
+  if (!area || !grade || !atributos || !rolagens || !habilidades) return;
+
+  const recursos = document.createElement("div");
+  recursos.className = "recursos-resumo-unificado";
+  atributos.querySelectorAll(":scope > .area-pontos-recurso").forEach(item => recursos.appendChild(item));
+  atributos.appendChild(recursos);
+
+  const inferior = document.createElement("div");
+  inferior.className = "faixa-inferior-unificada";
+
+  const coluna = document.createElement("section");
+  coluna.className = "coluna-habilidades-unificada";
+  coluna.appendChild(habilidades);
+  inferior.appendChild(coluna);
+  grade.appendChild(inferior);
+
+  const lateral = document.createElement("aside");
+  lateral.className = "coluna-rolagens-unificada";
+  lateral.appendChild(rolagens);
+
+  const historico = tela.querySelector("#historico-campanha-ficha");
+  if (historico) lateral.appendChild(historico);
+
+  area.appendChild(lateral);
+  document.body.classList.add("layout-unificado-ficha");
+}
+
+montarLayoutUnificadoCriatura();
+
 auth.onAuthStateChanged(usuario => carregarCriatura(usuario));
 window.addEventListener("beforeunload",() => {
   cancelarEscutasJogadoresCriatura();
   if (cancelarHistoricoJogadoresCriatura) cancelarHistoricoJogadoresCriatura();
   if (cancelarHistoricoMestreCriatura) cancelarHistoricoMestreCriatura();
+  painelGruposCampanhaCriatura?.destruir();
 });

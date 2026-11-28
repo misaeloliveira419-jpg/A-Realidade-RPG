@@ -249,3 +249,51 @@
     flex-direction:column;
   }
 }
+
+
+/* Criaturas com layout unificado e Habilidades em largura inteira */
+
+body.criatura-campanha.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+  grid-template-columns:minmax(0,1.2fr) minmax(210px,.9fr);
+  grid-template-areas:"titulo recursos" "lista recursos";
+  gap:9px 16px;
+}
+
+body.criatura-campanha.layout-unificado-ficha .lista-atributos-criatura{
+  display:flex;flex-wrap:wrap;align-items:center;
+  gap:8px 13px;margin:0;max-width:none;
+}
+
+body.criatura-campanha.layout-unificado-ficha .lista-atributos-criatura .linha-atributo-ficha{
+  flex:0 0 auto;justify-content:flex-start;gap:6px;
+}
+
+body.criatura-campanha.layout-unificado-ficha .lista-atributos-criatura .atributo-deslocamento-ficha{width:100%}
+body.criatura-campanha.layout-unificado-ficha .recursos-resumo-unificado .vida-criatura{max-width:none;margin:0}
+body.criatura-campanha.layout-unificado-ficha .faixa-inferior-unificada{grid-template-columns:minmax(0,1fr)}
+
+body.criatura-campanha.layout-unificado-ficha .coluna-habilidades-unificada #aba-habilidades{
+  display:block!important;position:static;overflow:visible;padding:0;
+}
+
+body.criatura-campanha.layout-unificado-ficha .cabecalho-habilidades-criatura{margin-bottom:10px}
+body.criatura-campanha.layout-unificado-ficha .cabecalho-habilidades-criatura h2{
+  font-size:16px;text-shadow:0 0 9px rgb(0,210,225);
+}
+
+body.criatura-campanha.layout-unificado-ficha .lista-habilidades-criatura{
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+}
+
+@media(max-width:900px){
+  body.criatura-campanha.layout-unificado-ficha .lista-habilidades-criatura{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+
+@media(max-width:760px){
+  body.criatura-campanha.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"titulo" "lista" "recursos";
+  }
+}

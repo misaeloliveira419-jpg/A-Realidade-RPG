@@ -35,7 +35,6 @@
         <nav class="menu-ficha" role="tablist" aria-label="Áreas da criatura">
           <button class="aba-ficha" type="button" role="tab" aria-selected="false" data-aba="informacoes">INFORMAÇÕES</button>
           <button class="aba-ficha ativa" type="button" role="tab" aria-selected="true" data-aba="painel-principal">PAINEL PRINCIPAL</button>
-          <button class="aba-ficha" type="button" role="tab" aria-selected="false" data-aba="habilidades">HABILIDADES</button>
           <span id="indicador-menu-criatura" class="indicador-menu-ficha"></span>
         </nav>
 
@@ -55,11 +54,6 @@
           </section>
 
           <section id="aba-painel-principal" class="conteudo-aba-ficha ativo" role="tabpanel">
-            <nav class="menu-areas-painel-principal" aria-label="Áreas do Painel Principal">
-              <button class="botao-area-pontos ativa" type="button" data-area-pontos="atributos">ATRIBUTOS</button>
-              <button class="botao-area-pontos" type="button" data-area-pontos="pericias">PERÍCIAS</button>
-              <button class="botao-area-pontos" type="button" data-area-pontos="rolagens">ROLAGENS</button>
-            </nav>
 
             <div class="grade-painel-principal">
               <section class="painel-painel-principal painel-atributos-ficha area-pontos-ativa" data-painel-pontos="atributos">
@@ -198,6 +192,7 @@
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
   <script src="firebase-config.js"></script>
   <script src="musica.js"></script>
+  <script src="painel-grupos-campanha.js"></script>
   <script src="criatura.js"></script>
 </body>
 </html>
