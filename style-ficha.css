@@ -3882,3 +3882,545 @@ body.ficha-em-campanha .historico-campanha-ficha{
     justify-self:end;
   }
 }
+
+
+/* NOVO LAYOUT UNIFICADO DA FICHA */
+
+body.layout-unificado-ficha .tela-ficha{
+  height:auto;
+  min-height:calc(100vh - 50px);
+}
+
+body.layout-unificado-ficha .area-principal-ficha-campanha{
+  display:grid;
+  grid-template-columns:minmax(0,3fr) minmax(345px,1fr);
+  gap:14px;
+  align-items:start;
+  height:auto;
+}
+
+body.layout-unificado-ficha .painel-ficha{
+  grid-column:1;
+  grid-row:1;
+  width:100%;
+  height:auto;
+  min-height:600px;
+  min-width:0;
+}
+
+body.layout-unificado-ficha .coluna-rolagens-unificada{
+  grid-column:2;
+  grid-row:1 / span 2;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width:0;
+}
+
+/* Mantém o player abaixo da ficha */
+
+body.layout-unificado-ficha.ficha-em-campanha .player-musica-campanha{
+  grid-column:1;
+  grid-row:2;
+  margin:0;
+}
+
+/* Cabeçalho */
+
+body.layout-unificado-ficha .cabecalho-ficha{
+  min-height:95px;
+  padding:10px 55px 10px 120px;
+}
+
+body.layout-unificado-ficha .area-foto-ficha{
+  left:14px;
+  top:50%;
+  width:88px;
+  height:88px;
+  transform:translateY(-50%);
+}
+
+body.layout-unificado-ficha .nome-personagem-ficha{
+  width:min(470px,85%);
+  font-size:23px;
+}
+
+/* Apenas Informações e Painel Principal no menu */
+
+body.layout-unificado-ficha .menu-ficha .aba-ficha[data-aba="habilidades"],
+body.layout-unificado-ficha .menu-ficha .aba-ficha[data-aba="inventario"]{
+  display:none;
+}
+
+body.layout-unificado-ficha .conteudo-ficha{
+  flex:0 0 auto;
+  overflow:visible;
+  min-height:0;
+}
+
+body.layout-unificado-ficha .conteudo-ficha > .conteudo-aba-ficha{
+  position:static;
+  inset:auto;
+  overflow:visible;
+  display:none;
+  padding:14px;
+}
+
+body.layout-unificado-ficha .conteudo-ficha > .conteudo-aba-ficha.ativo{
+  display:block;
+}
+
+/* Remove a necessidade de alternar Atributos, Perícias e Rolagens */
+
+body.layout-unificado-ficha .menu-areas-painel-principal{
+  display:none !important;
+}
+
+body.layout-unificado-ficha .grade-painel-principal{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:12px;
+}
+
+body.layout-unificado-ficha .grade-painel-principal > .painel-painel-principal{
+  display:block !important;
+  width:100%;
+  min-width:0;
+}
+
+/* Atributos à esquerda; PV e PD à direita */
+
+body.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+  display:grid !important;
+  grid-template-columns:minmax(0,1.15fr) minmax(230px,1fr);
+  grid-template-areas:
+    "titulo recursos"
+    "contador recursos"
+    "lista recursos";
+  column-gap:20px;
+  row-gap:3px;
+  align-items:start;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > h2{
+  grid-area:titulo;
+  text-align:left;
+  margin:0;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > .contador-atributos-ficha{
+  grid-area:contador;
+  text-align:left;
+  letter-spacing:normal;
+  margin:0;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > .lista-atributos-ficha{
+  grid-area:lista;
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 12px;
+}
+
+body.layout-unificado-ficha .lista-atributos-ficha .linha-atributo-ficha{
+  justify-content:flex-start;
+  gap:6px;
+  min-height:33px;
+  font-size:11px;
+}
+
+body.layout-unificado-ficha .lista-atributos-ficha .borda-atributo-ficha input{
+  width:38px;
+  height:38px;
+  font-size:16px;
+}
+
+body.layout-unificado-ficha .lista-atributos-ficha .atributo-deslocamento-ficha{
+  width:100%;
+  margin-top:3px;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado{
+  grid-area:recursos;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  min-width:0;
+  align-self:center;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .area-pontos-recurso{
+  margin:0;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .cabecalho-recurso{
+  justify-content:space-between;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .cabecalho-recurso strong{
+  position:static;
+  right:auto;
+}
+
+/* Perícias em duas colunas */
+
+body.layout-unificado-ficha .lista-pericias-ficha{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:3px 12px;
+}
+
+/* Habilidades e Inventário lado a lado */
+
+body.layout-unificado-ficha .faixa-inferior-unificada{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-items:start;
+  min-width:0;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada,
+body.layout-unificado-ficha .coluna-inventario-unificada{
+  min-width:0;
+  padding:10px;
+  background:rgb(5,5,5);
+  border:1px solid rgb(80,80,80);
+  border-radius:5px;
+  box-sizing:border-box;
+}
+
+body.layout-unificado-ficha .faixa-inferior-unificada > section > h2{
+  margin:0 0 12px;
+  text-align:left;
+  font-size:16px;
+  text-shadow:0 0 9px rgb(0,210,225);
+}
+
+body.layout-unificado-ficha .faixa-inferior-unificada .conteudo-aba-ficha{
+  display:block !important;
+  position:static !important;
+  inset:auto;
+  padding:0;
+  overflow:visible;
+  min-height:0;
+}
+
+/* Habilidades conservam Perfil, Pessoal e Ocupação */
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .cabecalho-habilidades-ficha{
+  grid-template-columns:1fr;
+  gap:7px;
+  margin-bottom:10px;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .identidade-habilidade-ficha{
+  padding:6px;
+  font-size:10px;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .menu-areas-habilidades-ficha{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:0 0 10px;
+  border-bottom:1px solid rgb(70,70,70);
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .botao-area-habilidade{
+  padding:9px 3px;
+  background:black;
+  color:rgb(150,150,150);
+  border:0;
+  border-bottom:3px solid transparent;
+  cursor:pointer;
+  font-size:10px;
+  font-weight:bold;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .botao-area-habilidade.ativa{
+  color:white;
+  border-bottom-color:rgb(0,225,240);
+  text-shadow:0 0 8px rgb(0,210,225);
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .grade-habilidades-ficha{
+  display:block;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .coluna-habilidades-ficha{
+  display:none;
+}
+
+body.layout-unificado-ficha .coluna-habilidades-unificada .coluna-habilidades-ficha.area-habilidade-ativa{
+  display:block;
+}
+
+/* Inventário compacto */
+
+body.layout-unificado-ficha .coluna-inventario-unificada .grade-inventario-ficha{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+body.layout-unificado-ficha .coluna-inventario-unificada .acoes-inventario-ficha{
+  order:-1;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  padding:8px;
+}
+
+body.layout-unificado-ficha .coluna-inventario-unificada .botao-acao-inventario-ficha{
+  min-height:38px;
+  padding:6px;
+  font-size:9px;
+}
+
+body.layout-unificado-ficha .coluna-inventario-unificada #criador-item-ficha{
+  grid-column:1 / -1;
+}
+
+/* Painel de Rolagens à direita */
+
+body.layout-unificado-ficha .coluna-rolagens-unificada > .painel-rolagens-ficha{
+  display:block !important;
+  width:100%;
+  padding:12px;
+  border:2px solid white;
+  border-radius:6px;
+  min-width:0;
+}
+
+body.layout-unificado-ficha .coluna-rolagens-unificada .grade-area-rolagem{
+  grid-template-columns:minmax(0,1fr) !important;
+  gap:12px;
+}
+
+body.layout-unificado-ficha .coluna-rolagens-unificada .historico-rolagens-ficha{
+  padding:10px 0 0;
+  border-left:0;
+  border-top:1px solid rgb(65,65,65);
+}
+
+/* Na campanha, os históricos próprios aparecem abaixo das Rolagens */
+
+body.layout-unificado-ficha.ficha-em-campanha .coluna-rolagens-unificada .historico-rolagens-ficha{
+  display:none;
+}
+
+body.layout-unificado-ficha.ficha-em-campanha .coluna-rolagens-unificada .historico-campanha-ficha{
+  grid-column:auto;
+  grid-row:auto;
+  width:100%;
+  height:380px;
+  min-height:0;
+}
+
+body.layout-unificado-ficha.ficha-em-campanha .coluna-rolagens-unificada .historico-campanha-ficha.historico-campanha-com-mestre{
+  height:600px;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+}
+
+/* Telas menores: Rolagens passam para baixo */
+
+@media(max-width:1100px){
+  body.layout-unificado-ficha .area-principal-ficha-campanha{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  body.layout-unificado-ficha .painel-ficha{
+    grid-column:1;
+    grid-row:1;
+  }
+
+  body.layout-unificado-ficha .coluna-rolagens-unificada{
+    grid-column:1;
+    grid-row:2;
+  }
+
+  body.layout-unificado-ficha.ficha-em-campanha .player-musica-campanha{
+    grid-column:1;
+    grid-row:3;
+  }
+}
+
+/* Celulares e tablets estreitos */
+
+@media(max-width:760px){
+  body.layout-unificado-ficha .faixa-inferior-unificada{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  body.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"titulo" "contador" "lista" "recursos";
+    row-gap:8px;
+  }
+
+  body.layout-unificado-ficha .recursos-resumo-unificado{
+    margin-top:10px;
+  }
+
+  body.layout-unificado-ficha .lista-pericias-ficha,
+  body.layout-unificado-ficha.ficha-em-campanha .painel-pericias-ficha .lista-pericias-ficha{
+    grid-template-columns:minmax(0,1fr);
+  }
+
+  body.layout-unificado-ficha .cabecalho-ficha{
+    padding:10px 45px 10px 90px;
+    min-height:84px;
+  }
+
+  body.layout-unificado-ficha .area-foto-ficha{
+    left:8px;
+    width:68px;
+    height:68px;
+  }
+
+  body.layout-unificado-ficha .nome-personagem-ficha{
+    font-size:17px;
+  }
+
+  body.layout-unificado-ficha .aba-ficha{
+    min-width:0;
+    padding:12px 10px;
+    font-size:11px;
+  }
+}
+
+
+/* AJUSTES DO PAINEL UNIFICADO — ATRIBUTOS */
+
+body.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+  grid-template-columns:max-content minmax(0,1.15fr) minmax(230px,1fr);
+  grid-template-areas:
+    "titulo contador recursos"
+    "lista lista recursos";
+  column-gap:9px;
+  row-gap:8px;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > h2{
+  grid-area:titulo;
+  align-self:center;
+  margin:0;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > .contador-atributos-ficha{
+  grid-area:contador;
+  align-self:center;
+  justify-self:start;
+  margin:0;
+  font-size:13px;
+  letter-spacing:normal;
+}
+
+body.layout-unificado-ficha .painel-atributos-ficha > .lista-atributos-ficha{
+  grid-area:lista;
+  gap:8px 18px;
+}
+
+/* PV E PD — VALORES CENTRALIZADOS */
+
+body.layout-unificado-ficha .recursos-resumo-unificado .cabecalho-recurso{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .cabecalho-recurso > strong{
+  position:absolute;
+  left:0;
+  right:auto;
+  top:50%;
+  transform:translateY(-50%);
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .valores-recurso{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  padding:0 34px;
+  box-sizing:border-box;
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .resetar-recurso-ficha{
+  position:absolute;
+  right:0;
+  top:50%;
+  margin:0;
+  transform:translateY(-50%);
+}
+
+body.layout-unificado-ficha .recursos-resumo-unificado .resetar-recurso-ficha:hover{
+  transform:translateY(-50%) rotate(-35deg);
+}
+
+@media(max-width:760px){
+  body.layout-unificado-ficha .grade-painel-principal > .painel-atributos-ficha{
+    grid-template-columns:max-content minmax(0,1fr);
+    grid-template-areas:
+      "titulo contador"
+      "lista lista"
+      "recursos recursos";
+    column-gap:9px;
+    row-gap:8px;
+  }
+}
+
+
+/* CABEÇALHO DO INVENTÁRIO UNIFICADO */
+
+body.layout-unificado-ficha .cabecalho-inventario-unificado{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+body.layout-unificado-ficha .cabecalho-inventario-unificado > h2{
+  margin:0;
+  font-size:16px;
+  text-align:left;
+  text-shadow:0 0 9px rgb(0,210,225);
+}
+
+body.layout-unificado-ficha .botoes-inventario-unificado{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:6px;
+}
+
+body.layout-unificado-ficha .botoes-inventario-unificado .botao-acao-inventario-ficha{
+  flex:0 0 auto;
+  width:auto;
+  min-width:0;
+  min-height:28px;
+  height:28px;
+  padding:4px 7px;
+  gap:4px;
+  font-size:9px;
+  line-height:1;
+}
+
+body.layout-unificado-ficha .botoes-inventario-unificado .botao-acao-inventario-ficha span{
+  font-size:13px;
+}
+
+/* Formulário de Criar Item abaixo do cabeçalho */
+
+body.layout-unificado-ficha .coluna-inventario-unificada .grade-inventario-ficha > #criador-item-ficha{
+  order:-1;
+  width:100%;
+  min-width:0;
+  box-sizing:border-box;
+}

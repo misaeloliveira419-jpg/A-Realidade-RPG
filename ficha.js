@@ -9618,6 +9618,87 @@ if (previewLocal) {
 window.addEventListener("beforeunload",cancelarEscutasPersonagensCampanhaFicha);
 window.addEventListener("beforeunload",cancelarEscutasHistoricoCampanhaFicha);
 
+
+/* Organização unificada da ficha */
+
+function montarLayoutUnificadoFicha() {
+  const tela = document.getElementById("tela-ficha");
+  const area = tela?.querySelector(".area-principal-ficha-campanha");
+  const grade = tela?.querySelector("#aba-painel-principal .grade-painel-principal");
+  const atributos = grade?.querySelector(".painel-atributos-ficha");
+  const rolagens = grade?.querySelector(".painel-rolagens-ficha");
+  const habilidades = tela?.querySelector("#aba-habilidades");
+  const inventario = tela?.querySelector("#aba-inventario");
+
+  if (!area || !grade || !atributos || !rolagens || !habilidades || !inventario) return;
+
+  // Reúne PV e PD à direita dos Atributos
+  const recursos = document.createElement("div");
+  recursos.className = "recursos-resumo-unificado";
+  atributos.querySelectorAll(":scope > .area-pontos-recurso").forEach(elemento => recursos.appendChild(elemento));
+  atributos.appendChild(recursos);
+
+  // Posiciona Habilidades e Inventário abaixo das Perícias
+  const inferior = document.createElement("div");
+  inferior.className = "faixa-inferior-unificada";
+
+  const criarColuna = (classe,titulo,conteudo) => {
+    const coluna = document.createElement("section");
+    coluna.className = classe;
+    const cabecalho = document.createElement("h2");
+    cabecalho.textContent = titulo;
+    coluna.append(cabecalho,conteudo);
+    return coluna;
+  };
+
+  inferior.append(
+    criarColuna("coluna-habilidades-unificada","HABILIDADES",habilidades),
+    criarColuna("coluna-inventario-unificada","INVENTÁRIO",inventario)
+  );
+  grade.appendChild(inferior);
+
+  // Coluna independente para Rolagens e Históricos
+  const lateral = document.createElement("aside");
+  lateral.className = "coluna-rolagens-unificada";
+  lateral.appendChild(rolagens);
+
+  const historicoCampanha = tela.querySelector("#historico-campanha-ficha");
+  if (historicoCampanha) lateral.appendChild(historicoCampanha);
+
+  area.appendChild(lateral);
+  document.body.classList.add("layout-unificado-ficha");
+}
+
+montarLayoutUnificadoFicha();
+
+
+function organizarCabecalhoInventarioUnificadoFicha() {
+  const coluna = document.querySelector(".coluna-inventario-unificada");
+  const titulo = coluna?.querySelector(":scope > h2");
+  const grade = coluna?.querySelector(".grade-inventario-ficha");
+  const adicionar = coluna?.querySelector("#adicionar-item-ficha");
+  const criar = coluna?.querySelector("#criar-item-ficha");
+  const formulario = coluna?.querySelector("#criador-item-ficha");
+  const acoes = coluna?.querySelector(".acoes-inventario-ficha");
+
+  if (!titulo || !grade || !adicionar || !criar || !formulario || !acoes) return;
+
+  const cabecalho = document.createElement("div");
+  cabecalho.className = "cabecalho-inventario-unificado";
+
+  const botoes = document.createElement("div");
+  botoes.className = "botoes-inventario-unificado";
+
+  titulo.before(cabecalho);
+  cabecalho.append(titulo,botoes);
+  botoes.append(adicionar,criar);
+
+  grade.prepend(formulario);
+  if (!acoes.children.length) acoes.remove();
+}
+
+organizarCabecalhoInventarioUnificadoFicha();
+
 /* Inicialização da ficha real */
 
 if (!previewLocal) {
