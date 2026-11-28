@@ -3947,11 +3947,6 @@ body.layout-unificado-ficha .nome-personagem-ficha{
 
 /* Apenas Informações e Painel Principal no menu */
 
-body.layout-unificado-ficha .menu-ficha .aba-ficha[data-aba="habilidades"],
-body.layout-unificado-ficha .menu-ficha .aba-ficha[data-aba="inventario"]{
-  display:none;
-}
-
 body.layout-unificado-ficha .conteudo-ficha{
   flex:0 0 auto;
   overflow:visible;
@@ -3971,10 +3966,6 @@ body.layout-unificado-ficha .conteudo-ficha > .conteudo-aba-ficha.ativo{
 }
 
 /* Remove a necessidade de alternar Atributos, Perícias e Rolagens */
-
-body.layout-unificado-ficha .menu-areas-painel-principal{
-  display:none !important;
-}
 
 body.layout-unificado-ficha .grade-painel-principal{
   display:grid !important;
@@ -4162,24 +4153,6 @@ body.layout-unificado-ficha .coluna-inventario-unificada .grade-inventario-ficha
   display:flex;
   flex-direction:column;
   gap:10px;
-}
-
-body.layout-unificado-ficha .coluna-inventario-unificada .acoes-inventario-ficha{
-  order:-1;
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:7px;
-  padding:8px;
-}
-
-body.layout-unificado-ficha .coluna-inventario-unificada .botao-acao-inventario-ficha{
-  min-height:38px;
-  padding:6px;
-  font-size:9px;
-}
-
-body.layout-unificado-ficha .coluna-inventario-unificada #criador-item-ficha{
-  grid-column:1 / -1;
 }
 
 /* Painel de Rolagens à direita */

@@ -1469,40 +1469,6 @@ if (previewLocal) {
   preencherInformacoesFicha(fichaPreview);
 }
 
-/* Menu responsivo de Pontos de Ficha */
-
-const botoesAreasPontos = [
-  ...document.querySelectorAll(".botao-area-pontos")
-];
-
-const paineisAreasPontos = [
-  ...document.querySelectorAll("[data-painel-pontos]")
-];
-
-function abrirAreaPontosFicha(area) {
-  botoesAreasPontos.forEach(botao => {
-    botao.classList.toggle(
-      "ativa",
-      botao.dataset.areaPontos === area
-    );
-  });
-
-  paineisAreasPontos.forEach(painel => {
-    painel.classList.toggle(
-      "area-pontos-ativa",
-      painel.dataset.painelPontos === area
-    );
-  });
-}
-
-botoesAreasPontos.forEach(botao => {
-  botao.addEventListener("click", () => {
-    abrirAreaPontosFicha(
-      botao.dataset.areaPontos
-    );
-  });
-});
-
 /* Habilidades */
 
 const botoesAreasHabilidades = [...document.querySelectorAll(".botao-area-habilidade")];
