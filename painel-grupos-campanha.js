@@ -61,8 +61,14 @@ window.criarPainelGruposCampanha = function({campanhaId,area,lista,mestre=false,
 
     card.addEventListener("click",async () => {
       card.disabled = true;
-      try {await Promise.resolve(aguardarSalvamento?.());}
-      catch (erro) {console.error("Erro ao aguardar salvamento:",erro);}
+      try {
+        await Promise.resolve(aguardarSalvamento?.());
+      } catch (erro) {
+        console.error("Erro ao salvar antes de trocar de ficha:",erro);
+        card.disabled = false;
+        alert("Não foi possível salvar as alterações. Corrija o erro antes de trocar de personagem.");
+        return;
+      }
       const parametros = new URLSearchParams({campanha:campanhaId});
       if (tipo === "criatura") parametros.set("criatura",ficha.id);
       else parametros.set("ficha",ficha.id);

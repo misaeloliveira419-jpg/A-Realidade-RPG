@@ -7,7 +7,13 @@ if (idCampanhaFicha) document.body.classList.add("ficha-em-campanha");
 const botaoVoltarFicha = document.querySelector(".botao-voltar");
 if (botaoVoltarFicha) {
   botaoVoltarFicha.onclick = async () => {
-    await filaSalvamentoPontos;
+    try {
+      await aguardarSalvamentosPendentesFicha();
+    } catch (erro) {
+      console.error("Erro ao salvar antes de sair da ficha:",erro);
+      alert("Não foi possível concluir o salvamento. A página permanecerá aberta para evitar perder alterações.");
+      return;
+    }
     if (idCampanhaFicha) {
       window.location.href = `index.html?campanha=${encodeURIComponent(idCampanhaFicha)}`;
       return;
@@ -1043,7 +1049,7 @@ async function carregarFichaAutenticada(usuario) {
         mestre:papelCampanhaFichaAtual === "mestre",
         excluirTipo:tipoFichaCampanhaAtual === "npc" ? "npc" : "jogador",
         excluirId:idFicha,
-        aguardarSalvamento:() => filaSalvamentoPontos
+        aguardarSalvamento:() => aguardarSalvamentosPendentesFicha()
       });
       iniciarEscutaPersonagensCampanhaFicha();
       iniciarEscutasHistoricoCampanhaFicha();
@@ -4194,6 +4200,9 @@ function escolherHabilidadeOcupacaoFicha(
 
 /* Criar Habilidade Pessoal */
 
+function habilidadePessoalLivreNpcFicha() {
+  return tipoFichaCampanhaAtual === "npc" && papelCampanhaFichaAtual === "mestre" && podeEditarFichaAtual;
+}
 function obterProximaCategoriaPessoal() {
   const categorias =
     estadoHabilidadesFicha
@@ -4241,9 +4250,7 @@ function atualizarBotaoAdicionarHabilidadePessoalFicha() {
       ? true
       : obterBeneficioNovaHabilidadePessoalFicha(categoria);
 
-  const disponivel =
-    categoria <= 3 &&
-    Boolean(beneficio);
+  const disponivel = categoria <= 3 && (Boolean(beneficio) || habilidadePessoalLivreNpcFicha());
 
   botaoAdicionarHabilidadePessoal.disabled =
     !podeEditarFichaAtual ||
@@ -4253,8 +4260,10 @@ function atualizarBotaoAdicionarHabilidadePessoalFicha() {
     botaoAdicionarHabilidadePessoal.title = "Você não pode editar esta ficha.";
   } else if (categoria > 3) {
     botaoAdicionarHabilidadePessoal.title = "Todas as Habilidades Pessoais disponíveis já foram recebidas.";
+  } else if (habilidadePessoalLivreNpcFicha()) {
+    botaoAdicionarHabilidadePessoal.title = `Criar Habilidade Pessoal ${categoria} no NPC.`;
   } else if (!beneficio) {
-    botaoAdicionarHabilidadePessoal.title = `Nenhum benefício disponível para receber a Habilidade Pessoal ${categoria}.`;
+  botaoAdicionarHabilidadePessoal.title = `Nenhum benefício disponível para receber a Habilidade Pessoal ${categoria}.`;
   } else if (categoria === 1) {
     botaoAdicionarHabilidadePessoal.title = "Criar Habilidade Pessoal 1.";
   } else {
@@ -4271,7 +4280,7 @@ function criarHabilidadePessoalFicha() {
 
   let beneficio = null;
 
-  if (categoria > 1) {
+  if (categoria > 1 && !habilidadePessoalLivreNpcFicha()) {
     beneficio = obterBeneficioNovaHabilidadePessoalFicha(categoria);
 
     if (!beneficio) {
@@ -5603,7 +5612,11 @@ function salvarInventarioFichaAgora() {
 function agendarSalvamentoInventarioFicha() {
   clearTimeout(timerSalvamentoInventarioFicha);
   timerSalvamentoInventarioFicha = setTimeout(() => {
-    salvarInventarioFichaAgora().catch(() => {});
+    timerSalvamentoInventarioFicha = null;
+    salvarInventarioFichaAgora().catch(erro => {
+      console.error("Falha ao salvar alterações do Inventário:",erro);
+      alert(`Não foi possível salvar o Inventário. Erro: ${erro?.code || erro?.message || "desconhecido"}`);
+    });
   },400);
 }
 function criarCardItemFicha(item) {
@@ -9655,6 +9668,23 @@ function organizarCabecalhoInventarioUnificadoFicha() {
 }
 
 organizarCabecalhoInventarioUnificadoFicha();
+
+async function aguardarSalvamentosPendentesFicha() {
+  const inventarioPendente = timerSalvamentoInventarioFicha !== null;
+  clearTimeout(timerSalvamentoInventarioFicha);
+  timerSalvamentoInventarioFicha = null;
+
+  if (inventarioPendente) await salvarInventarioFichaAgora();
+  await filaSalvamentoInventarioFicha;
+
+  const habilidadesPendentes = timerSalvamentoHabilidades !== null;
+  clearTimeout(timerSalvamentoHabilidades);
+  timerSalvamentoHabilidades = null;
+
+  if (habilidadesPendentes) await salvarHabilidadesFichaImediatamente();
+  await filaSalvamentoHabilidades;
+  await filaSalvamentoPontos;
+}
 
 /* Inicialização da ficha real */
 
