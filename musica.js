@@ -5,7 +5,7 @@
     { nome: "Tudo é Nada", arquivo: "musicas/Misael Oliveira - Tudo é Nada - A Realidade - 1795736359333 2026-11-26 20_39.m4a" },
     { nome: "Ataque", arquivo: "musicas/Misael Oliveira - Ataque - A Realidade - 1795817202003 2026-11-27 19_06.m4a" },
     { nome: "Caos", arquivo: "musicas/Misael Oliveira - Caos - A Realidade - 1796005229106 2026-11-29 23_20.m4a" },
-    { nome: "Desconhecido", arquivo: "Misael Oliveira - Desconhecido - A Realidade - 1796485328583 2026-12-05 12_42.m4a" }
+    { nome: "Desconhecido", arquivo: "musicas/Misael Oliveira - Desconhecido - A Realidade - 1796485328583 2026-12-05 12_42.m4a" }
   ];
 
   const alvoPlayer = document.getElementById("fichas-campanha") || document.querySelector(".painel-ficha");
